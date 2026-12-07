@@ -1,0 +1,10 @@
+# Segredos e ambiente
+.env
+.venv/
+
+# Dados e resultados
+data/raw/
+results/*.csv
+
+# Cache do Python
+__pycache__/
