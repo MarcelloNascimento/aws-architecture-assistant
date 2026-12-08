@@ -15,14 +15,14 @@ def falha(msg):
     print(f"[FALHA] {msg}")
 
 
-# 1) Versão do Python
+#Versão do Python
 v = sys.version_info
 if v.major == 3 and v.minor >= 11:
     ok(f"Python {v.major}.{v.minor}.{v.micro}")
 else:
     falha(f"Python {v.major}.{v.minor} (use 3.11 ou 3.12)")
 
-# 2) Bibliotecas principais
+#Bibliotecas principais
 for nome in ["langchain", "sentence_transformers", "pypdf", "opensearchpy", "neo4j"]:
     try:
         __import__(nome)
@@ -30,7 +30,7 @@ for nome in ["langchain", "sentence_transformers", "pypdf", "opensearchpy", "neo
     except ImportError:
         falha(f"Biblioteca {nome} não instalada")
 
-# 3) OpenSearch
+#OpenSearch
 try:
     import requests
 
@@ -39,7 +39,7 @@ try:
 except Exception as e:
     falha(f"OpenSearch não respondeu: {e}")
 
-# 4) Neo4j
+#Neo4j
 try:
     from neo4j import GraphDatabase
 
